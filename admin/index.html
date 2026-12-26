@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070709">
+  <title>اتاق فرمان | رسانه میم</title>
+  <link rel="icon" href="../Image/logo.png">
+  <link rel="stylesheet" href="../style.css?v=e533f6646f72">
+  <link rel="stylesheet" href="admin.css?v=7e1227783643">
+  <script src="../vendor/miim-cloud.js?v=500ac5936467" defer></script>
+  <script src="../content.js?v=3fa7ca412251" defer></script>
+  <script src="../store.js?v=15ceb76922e5" defer></script>
+  <script src="motion.js?v=2ef15a9a61cd" defer></script>
+  <script src="cms.js?v=2c17acc31062" defer></script>
+  <script src="rubika.js?v=7953746e25cf" defer></script>
+  <script src="admin.js?v=352c25cb791b" defer></script>
+</head>
+<body class="admin-page">
+  <div class="page-grain" aria-hidden="true"></div><div class="ambient-light" aria-hidden="true"></div>
+  <header class="public-header">
+    <a class="brand" href="../"><img src="../Image/logo.png" alt="" width="46" height="46"><span>رسانه میم<small>استودیو خلاقیت دیجیتال</small></span></a>
+    <a class="back-link" href="../">بازگشت به وب‌سایت <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div id="connection-state" class="connection-state"><span class="status-dot"></span><p id="status" role="status" aria-live="polite">در حال برقراری ارتباط…</p><button id="retry" class="text-button" type="button" hidden>تلاش مجدد ↻</button></div>
+    <section id="login-view" class="login-layout" aria-labelledby="login-title" hidden>
+      <div class="login-form-panel">
+        <div class="login-topline"><span class="eyebrow">MIIM / STUDIO ACCESS</span><span class="mini-badge">ورود مدیر</span></div>
+        <div class="login-heading"><div class="lock-symbol" aria-hidden="true"><img src="../Image/logo.png" alt=""></div><h1 id="login-title">به فضای خلاقیت<br>خودت خوش آمدی<span>.</span></h1><p id="login-description">از اینجا، داستان برندت را مدیریت کن.<br>با نام کاربری و رمز خودت، وارد اتاق فرمان شو.</p></div>
+        <form id="login-form">
+          <label for="username">نام کاربری <span class="label-en">USERNAME</span></label>
+          <div class="input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span><input id="username" name="username" type="text" autocomplete="username" dir="ltr" placeholder="mojtaba" autocapitalize="none" spellcheck="false" required></div>
+          <div class="password-label"><label for="password">رمز عبور <span class="label-en">PASSWORD</span></label><button id="forgot-password" class="text-button" type="button">رمز را فراموش کرده‌ام</button></div>
+          <div class="input-wrap"><button id="toggle-password" type="button" aria-controls="password" aria-pressed="false" aria-label="نمایش رمز عبور"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><input id="password" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="رمز عبور شما" required></div>
+          <p id="login-error" class="form-feedback" role="alert"></p>
+          <button id="login-submit" class="primary-button login-submit" type="submit"><span id="login-submit-label">ورود به اتاق فرمان</span><span aria-hidden="true">←</span></button>
+          <div class="activate-row"><span class="status-dot"></span> دسترسی اختصاصی مدیر استودیو <span class="username-hint" dir="ltr">mojtaba</span></div>
+        </form>
+        <div class="login-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg><span>ورود امن با Supabase Auth <small>فقط برای مدیر تأییدشدهٔ استودیو</small></span></div>
+      </div>
+      <aside class="login-art" aria-label="هستهٔ متحرک استودیو رسانه میم">
+        <canvas id="login-particles" aria-hidden="true"></canvas>
+        <div class="art-grid" aria-hidden="true"></div>
+        <div class="art-top"><span class="art-kicker">RESANE MIIM / CREATIVE CORE</span><span class="live-chip"><i class="status-dot"></i> فضای خلاقیت</span></div>
+        <div class="core-stage" aria-hidden="true">
+          <div class="core-halo"></div><div class="core-orbit orbit-outer"></div><div class="core-orbit orbit-middle"></div><div class="core-orbit orbit-inner"></div>
+          <div class="orbit-track track-one"><i></i></div><div class="orbit-track track-two"><i></i></div>
+          <div class="core-crosshair crosshair-one"></div><div class="core-crosshair crosshair-two"></div>
+          <div class="core-emblem"><div class="emblem-shine"></div><img src="../Image/logo.png" alt=""><span class="core-check">✓</span></div>
+          <span class="core-coordinate coord-top">35° 41′ N / CREATIVE ENERGY</span><span class="core-coordinate coord-bottom">SYSTEM READY · YOUR NEXT CHAPTER</span>
+          <div class="core-chip chip-design"><span>✦</span><div>طراحی بی‌مرز<small>DESIGN / 01</small></div></div>
+          <div class="core-chip chip-code"><span>⌘</span><div>ساختن تجربه<small>DEVELOPMENT / 02</small></div></div>
+          <div class="core-chip chip-cloud"><span>◈</span><div>یکپارچه و متصل<small>CONNECTED / 03</small></div></div>
+        </div>
+        <div class="art-copy"><span class="eyebrow">در مرز هنر و تکنولوژی</span><h2>اینجا ایده‌ها<br><em>جان می‌گیرند.</em></h2><p>پشت صحنهٔ تجربه‌های ماندگار؛<br>جایی برای خلق، مدیریت و درخشش.</p></div>
+        <div class="art-bottom"><span>MIIM STUDIO © 2026</span><span>STRATEGY × DESIGN × CODE</span></div>
+      </aside>
+    </section>
+
+    <section id="dashboard" class="dashboard-layout" aria-labelledby="dashboard-title" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-heading"><span class="sidebar-mark">م</span><span>اتاق فرمان<small>MIIM WORKSPACE</small></span></div>
+        <span class="nav-caption">فضای مدیریت</span>
+        <nav class="side-nav" aria-label="بخش‌های مدیریت"><a class="is-active" href="#overview"><span>▦</span> نمای کلی <i>01</i></a><a href="#projects-section"><span>▧</span> نمونه‌کارها <i id="nav-count">۴</i></a><a href="#contact-section"><span>◎</span> اطلاعات تماس</a><a href="#identity-section"><span>✦</span> هویت و هیرو</a><a href="#services-section"><span>⌘</span> خدمات و مهارت‌ها</a><a href="#social-section"><span>◎</span> شبکه‌های اجتماعی</a><a href="#backup-section"><span>↻</span> پشتیبان و تاریخچه</a><a href="#rubika-section"><span>✉</span> سفارش‌ها و روبیکا</a><a href="#security-section"><span>⚙</span> امنیت حساب</a></nav>
+        <div class="sidebar-note"><span>✳</span><h3>ایدهٔ بعدی از اینجاست.</h3><p>هر تغییر کوچک، یک قدم به تجربه‌ای بهتر نزدیک‌تر.</p><a href="../" target="_blank" rel="noopener">مشاهدهٔ وب‌سایت ↗</a></div>
+        <div class="sidebar-user"><span class="user-avatar">م</span><div><b>مدیر استودیو</b><small id="account-email"></small></div><button id="logout" type="button" aria-label="خروج از حساب" title="خروج">↪</button></div>
+      </aside>
+      <div class="dashboard-main" id="overview">
+        <header class="dashboard-header"><div><span class="eyebrow">WORKSPACE / OVERVIEW</span><h1 id="dashboard-title" tabindex="-1">سلام، به اتاق فرمان خوش آمدی <span>✦</span></h1><p>همه‌چیز برای مدیریت یک حضور دیجیتال ماندگار، همین‌جاست.</p></div><a class="outline-button" href="../" target="_blank" rel="noopener">مشاهده سایت <span>↗</span></a></header>
+        <div class="overview-grid"><article class="stat-card"><span class="stat-icon">▧</span><p>نمونه‌کارهای منتشرشده</p><strong id="work-count">—</strong><small>پروژه در ویترین استودیو</small></article><article class="stat-card"><span class="stat-icon peach">⌘</span><p>وب‌سایت‌های طراحی‌شده</p><strong id="web-count">—</strong><small>همراه با لینک مشاهدهٔ سایت</small></article><article class="stat-card"><span class="stat-icon lilac">◈</span><p>فضای ذخیره‌سازی</p><strong class="cloud-stat">Supabase <span class="status-dot"></span></strong><small id="cloud-status">در حال بررسی اتصال</small></article><article class="stat-card"><span class="stat-icon sand">↻</span><p>آخرین به‌روزرسانی</p><strong class="date-stat" id="last-update">—</strong><small id="revision-label">نسخهٔ ابری محتوا</small></article></div>
+        <div class="workspace-banner"><div><span class="eyebrow">CREATE. CURATE. INSPIRE.</span><h2>ویترینت را به‌روز نگه دار.</h2><p>پروژه‌های تو، بهترین روایت از توانایی‌های تو هستند.</p></div><span aria-hidden="true">✳</span></div>
+        <div id="draft-banner" class="draft-banner" hidden><div><b>یک پیش‌نویس محلی منتشرنشده داری</b><p id="draft-details"></p></div><button id="restore-draft" class="outline-button" type="button">بازیابی پیش‌نویس</button><button id="discard-draft" class="text-button" type="button">حذف پیش‌نویس</button></div>
+        <form id="editor" novalidate>
+          <section class="editor-section" id="projects-section"><div class="section-heading"><div><span class="eyebrow">SELECTED WORKS</span><h2>مدیریت نمونه‌کارها</h2><p>عنوان، داستان و لینک هر پروژه را از اینجا ویرایش کن.</p></div><span class="section-chip">تغییرات با دکمهٔ انتشار ذخیره می‌شوند</span></div><div class="project-toolbar"><input id="project-search" type="search" placeholder="جست‌وجو در عنوان، کارفرما و دسته…" aria-label="جست‌وجوی نمونه‌کار"><select id="project-category" aria-label="فیلتر دسته"><option value="ALL">همهٔ دسته‌ها</option></select><button id="add-project" class="primary-button" type="button">＋ افزودن پروژه</button></div><p id="project-results" class="helper-text" role="status"></p><div id="works-editor" class="projects-grid"></div><p id="projects-no-results" class="empty-panel" hidden>پروژه‌ای با این مشخصات پیدا نشد.</p></section>
+          <section class="editor-section" id="contact-section"><div class="section-heading"><div><span class="eyebrow">LET’S CONNECT</span><h2>اطلاعات تماس</h2><p>راه‌های ارتباطی استودیو را همیشه به‌روز نگه دار.</p></div><span class="section-symbol" aria-hidden="true">◎</span></div><div class="contact-fields"><label>شماره تماس<input id="contact-phone" type="tel" required dir="ltr"></label><label>آدرس ایمیل<input id="contact-email" type="email" dir="ltr"></label><label>شناسهٔ شبکه اجتماعی<input id="contact-id" dir="ltr"></label></div></section>
+          <div id="studio-editor"></div>
+          <div class="publish-bar"><div><span id="dirty-indicator" class="status-dot"></span><b id="draft-state">همه‌چیز به‌روز است</b><p id="save-status" role="status" aria-live="polite">تغییرات پس از انتشار برای همه قابل مشاهده‌اند.</p></div><div class="publish-actions"><button id="refresh-content" class="outline-button" type="button">تازه‌سازی ↻</button><button id="download" class="icon-button" type="button" title="دریافت نسخهٔ پشتیبان" aria-label="دریافت نسخهٔ پشتیبان">↓</button><button id="publish" class="primary-button" type="submit">ذخیره و انتشار <span>↗</span></button></div></div>
+        </form>
+        <section class="editor-section" id="backup-section"><div class="section-heading"><div><span class="eyebrow">BACKUP & VERSION HISTORY</span><h2>پشتیبان و تاریخچهٔ انتشار</h2><p>بازگردانی فقط پیش‌نویس می‌سازد؛ برای نمایش عمومی باید دوباره منتشرش کنی.</p></div></div><div class="backup-card"><div class="backup-actions"><button id="import-content" class="outline-button" type="button">ورود فایل پشتیبان JSON</button><input id="import-file" type="file" accept="application/json,.json" hidden><button id="load-history" class="outline-button" type="button">دریافت تاریخچهٔ ابری</button><button id="reset-draft" class="outline-button" type="button">لغو تغییرات و بازگشت به نسخهٔ منتشرشده</button></div><p class="helper-text">۳۰ نسخهٔ قبلی در دیتابیس نگه داشته می‌شود. آپلود تصویر قبل از انتشار فقط فایل را ذخیره می‌کند، نه محتوای سایت را.</p><p id="backup-status" class="form-feedback" role="status" aria-live="polite"></p><div id="history-list" class="history-list"></div></div></section>
+        <section class="editor-section" id="rubika-section">
+          <div class="section-heading"><div><span class="eyebrow">PRIVATE INBOX / RUBIKA</span><h2>سفارش‌ها و ربات روبیکا</h2><p>توکن فقط در سرور است. پیام‌ها صرفاً به پیوی تأییدشدهٔ شما می‌روند.</p></div></div>
+          <div class="backup-card"><div class="backup-actions"><a class="outline-button" href="https://rubika.ir/miimsite_bot" target="_blank" rel="noopener noreferrer">بازکردن ربات ↗</a><button id="bot-status" class="outline-button" type="button">بررسی اتصال</button><button id="bot-prepare" class="outline-button" type="button">ساخت کد اتصال پیوی</button><button id="bot-connect" class="outline-button" type="button" disabled>کد را فرستادم؛ تأیید اتصال</button><button id="bot-test" class="outline-button" type="button">ارسال پیام آزمایشی</button><button id="bot-inbox" class="primary-button" type="button">دریافت سفارش‌ها</button></div>
+          <p class="helper-text">کد فقط ۱۰ دقیقه معتبر است؛ آن را در پیوی ربات بفرستید، نه گروه یا کانال. سپس تأیید اتصال و پیام آزمایشی را بزنید. سفارش‌ها ۹۰ روز در صندوق خصوصی می‌مانند. خطای روبیکا سفارش را حذف نمی‌کند.</p>
+          <p id="bot-code" class="bot-pair-code" dir="ltr" hidden></p><p id="bot-feedback" class="form-feedback" role="status" aria-live="polite"></p><div id="bot-orders" class="bot-orders"></div></div>
+        </section>
+        <section class="editor-section security-section" id="security-section"><div class="section-heading"><div><span class="eyebrow">ACCOUNT SECURITY</span><h2>امنیت حساب</h2><p>رمز عبور جدید مستقیماً در Supabase Auth ثبت می‌شود.</p></div><span class="section-symbol" aria-hidden="true">⌘</span></div><form id="credentials-form"><div class="contact-fields"><label>رمز عبور فعلی<input id="current-password" type="password" autocomplete="current-password" dir="ltr" required></label><label>رمز جدید<input id="new-password" type="password" autocomplete="new-password" dir="ltr" minlength="8" required></label><label>تکرار رمز جدید<input id="confirm-password" type="password" autocomplete="new-password" dir="ltr" minlength="8" required></label></div><button class="outline-button" type="submit">به‌روزرسانی رمز عبور</button><p id="credentials-status" class="form-feedback" role="status" aria-live="polite"></p></form></section>
+        <footer class="dashboard-footer"><span>ساخته‌شده با دقت، برای خلق با آزادی.</span><span>MIIM STUDIO / CONTROL ROOM</span></footer>
+      </div>
+    </section>
+    <section id="recovery-view" class="recovery-card" hidden aria-labelledby="recovery-title"><span class="eyebrow">ACCOUNT RECOVERY</span><h1 id="recovery-title">انتخاب رمز عبور جدید</h1><p>لینک بازیابی تأیید شد. رمز جدیدت را وارد کن.</p><form id="recovery-form"><label>رمز جدید<input id="recovery-password" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label><label>تکرار رمز<input id="recovery-confirm" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label><p id="recovery-status" class="form-feedback" role="alert"></p><button class="primary-button" type="submit">ثبت رمز جدید</button></form></section>
+  </main>
+  <footer id="login-footer" class="login-footer"><span>© تمامی حقوق برای استودیو رسانه میم محفوظ است.</span><span><i class="status-dot"></i> فضای امن مدیریت استودیو</span></footer>
+  <noscript>برای استفاده از پنل، جاوااسکریپت مرورگر را فعال کنید.</noscript>
+</body>
+</html>
