@@ -719,6 +719,22 @@ const DEFAULT_SITE = {
       ro.observe(document.body);
     }
 
+    /* liquid-glass specular: a soft highlight glides across the capsule with the pointer */
+    if (nav && !reduceMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+      let glassQueued = false;
+      nav.addEventListener("pointermove", (e) => {
+        if (glassQueued) return;
+        glassQueued = true;
+        requestAnimationFrame(() => {
+          glassQueued = false;
+          const r = nav.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          nav.style.setProperty("--lg-x", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+          nav.style.setProperty("--lg-y", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+        });
+      }, { passive: true });
+    }
+
     measure();
     queueSpy();
   }
