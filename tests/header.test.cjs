@@ -61,9 +61,11 @@ test('the fixed header uses a liquid-glass material', () => {
   assert.ok(nav, '.nav block should exist');
   assert.match(nav[0], /backdrop-filter:\s*blur\([^)]*\)\s*saturate/);
   assert.match(nav[0], /var\(--glass-bg\)/);
+  assert.match(nav[0], /blur\(28px\) saturate\(185%\)/);  // heavy frosted blur, site-tinted
   const pill = css.match(/\.nav__pill \{[^}]*\}/);
   assert.ok(pill, '.nav__pill block should exist');
   assert.match(pill[0], /backdrop-filter:\s*blur/);
+  assert.match(pill[0], /rgba\(250, 224, 162, 0\.44\)/);  // gold glass tint from the site palette
   // An overshooting spring on width+transform made the pill wobble between links.
   assert.doesNotMatch(pill[0], /ease-spring/);
 });
