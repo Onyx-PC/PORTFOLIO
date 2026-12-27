@@ -61,11 +61,11 @@ test('the fixed header uses a liquid-glass material', () => {
   assert.ok(nav, '.nav block should exist');
   assert.match(nav[0], /backdrop-filter:\s*blur\([^)]*\)\s*saturate/);
   assert.match(nav[0], /var\(--glass-bg\)/);
-  assert.match(nav[0], /blur\(28px\) saturate\(185%\)/);  // heavy frosted blur, site-tinted
+  assert.match(nav[0], /blur\(22px\) saturate\(180%\)/);  // balanced frosted blur, site-tinted
   const pill = css.match(/\.nav__pill \{[^}]*\}/);
   assert.ok(pill, '.nav__pill block should exist');
   assert.match(pill[0], /backdrop-filter:\s*blur/);
-  assert.match(pill[0], /rgba\(250, 224, 162, 0\.44\)/);  // gold glass tint from the site palette
+  assert.match(pill[0], /rgba\(250, 224, 162, 0\.34\)/);  // gold glass tint from the site palette
   // An overshooting spring on width+transform made the pill wobble between links.
   assert.doesNotMatch(pill[0], /ease-spring/);
 });
@@ -103,10 +103,19 @@ test('the sliding pill follows a link onto a second row', () => {
   assert.match(source, /translate\(\$\{box\.x\}px, \$\{box\.y\}px\)/);
 });
 
-test('backdrop blur stays confined to the floating header material', () => {
+test('backdrop blur stays confined to the liquid-glass design system', () => {
+  const allowed = ['nav', 'nav__pill', 'nav__brand', 'nav__tool', 'btn', 'eyebrow-pill', 'bento-card', 'srv-card', 'step-card', 'testi-card', 'direct-card', 'social-box', 'order-panel', 'stage-bar', 'stat-card', 'filter-tab', 'view-switch', 'marquee', 'stage-nav', 'float-tool', 'portrait-badge', 'scroll-cue__mouse', 'case-modal__backdrop', 'case-modal__dialog', 'case-modal__nav', 'site-toast', 'footer'];
   const blocks = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /backdrop-filter:\s*blur/.test(m[2]));
-  assert.ok(blocks.length >= 1 && blocks.length <= 4, `expected only header glass blocks, found ${blocks.length}`);
-  for (const [selector] of blocks) assert.match(selector, /\.nav(__\w+)?\b/);
+  assert.ok(blocks.length >= 8, `expected the glass system blocks, found ${blocks.length}`);
+  for (const m of blocks) {
+    const rawSelector = m[1];
+    const selector = rawSelector.replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const part of selector.split(',').map((p) => p.trim()).filter(Boolean)) {
+      const base = part.split(':')[0].trim();
+      assert.ok(allowed.some((name) => base === '.' + name || base.startsWith('.' + name + ' ') || base.startsWith('.' + name + '.')),
+        `blur is only allowed on glass-system components, found: ${part}`);
+    }
+  }
 });
 
 test('decorative keyframes never animate layout properties', () => {
