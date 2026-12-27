@@ -57,19 +57,28 @@ test('sections that are missing from the page are skipped instead of breaking th
 });
 
 test('the fixed header is the exact RASSA liquid-glass bar', () => {
-  const nav = css.match(/\.nav \{[^}]*\}/);
-  assert.ok(nav, '.nav block should exist');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const nav = css.match(/\.navbar \{[^}]*\}/);
+  assert.ok(nav, '.navbar block should exist');
   assert.match(nav[0], /height:\s*68px/);
   assert.match(nav[0], /border-radius:\s*16px/);
-  assert.match(nav[0], /backdrop-filter:\s*blur\(3\.5px\)/);       // fallback tint blur
-  assert.match(css, /backdrop-filter:\s*url\(#miim-nav-glass\)/); // SVG refraction layer
-  assert.match(css, /\.nav::before \{[^}]*#11151BCC/);
-  const pill = css.match(/\.nav__pill \{[^}]*\}/);
+  assert.match(nav[0], /width:\s*97%/);                                // real RASSA width ladder base
+  assert.match(css, /@media \(min-width: 1152px\) \{ \.navbar \{ width: 83%; \} \}/); // xll rung
+  assert.match(css, /\.navbar \.navbar-bg \{[^}]*#11151BCC/);        // real glass layer tint
+  assert.match(css, /backdrop-filter:\s*blur\(3\.5px\)/);           // fallback tint blur
+  assert.match(css, /backdrop-filter:\s*url\(#miim-nav-glass\)/);    // SVG refraction layer
+  assert.match(html, /--hole-r:43px/);                                  // real hole vars from the source header
+  assert.match(html, /--item-hole-r:20px/);
+  assert.match(html, /class="navbar-bg absolute inset-0/);              // verbatim RASSA layer markup
+  assert.match(html, /Image\/Navbar-light\.webp/);                    // real caret glow asset
+  assert.match(css, /font-family: "Peyda"/);                            // real header fonts
+  assert.match(css, /font-family: "Rokh"/);
+  const pill = css.match(/\.navbar \.nav__pill \{[^}]*\}/);
   assert.ok(pill, '.nav__pill block should exist');
-  assert.match(pill[0], /opacity:\s*0\s*!important/); // RASSA shows no pill background
-  // An overshooting spring on width+transform made the pill wobble between links.
+  assert.match(pill[0], /display:\s*none/);                            // RASSA shows no pill background
   assert.doesNotMatch(pill[0], /ease-spring/);
-  assert.match(css, /\.nav__link:hover \{ color: #45D5C6; \}/);
+  assert.match(css, /\.navbar \.nav__link:hover \{ color: #EFF2F8; \}/);
+  assert.match(css, /\.nav__link\.is-active \{[^}]*background-clip: text/); // gradient active text
 });
 
 test('anchor targets keep the floating header from covering section titles', () => {
@@ -86,16 +95,15 @@ test('the header spies on scroll once per animation frame and never reads layout
 
 test('narrow screens get the RASSA hamburger bar with a centered logo badge', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(html, /class="nav__tool nav__toggle"/);       // hamburger button (mobile only)
+  assert.match(html, /nav__toggle/);                                     // real RASSA mobile button
   assert.match(html, /id="nav-toggle"[^>]*aria-expanded="false"/);
   assert.match(html, /id="nav-mobile-menu"/);
   assert.equal((html.match(/class="nav__mlink/g) || []).length, 6); // drawer mirrors the six links
-  const mobile = css.slice(css.indexOf('@media (max-width: 1151px)'));
-  assert.match(mobile, /\.nav__toggle \{[^}]*display:\s*inline-flex/);
-  assert.match(mobile, /\.nav__menu \{[^}]*display:\s*none/);
-  assert.match(mobile, /\.nav__brand \{[^}]*position:\s*absolute/); // logo badge centered, overlapping
-  assert.match(css, /\.nav__link \{[\s\S]*?font-size: clamp\(/);   // sizes scale with the viewport
-  assert.match(css, /\.nav__brand \{\s*width: clamp\(/);
+  assert.match(css, /\.navbar \.hidden \{ display: none; \}/);        // menu hidden below xll
+  assert.match(css, /\.xll\\:hidden \{ display: none; \}/);          // real toggle hides at xll
+  assert.match(css, /\.navbar \.size-\\\[85px\\\] \{ width: 85px/); // centered 85px logo badge (mobile)
+  assert.match(css, /\.navbar \.nav__brand \{/);                       // badge disc
+  assert.match(html, /size-\[85px\] md:size-\[100px\]/); // real badge size classes
   assert.match(source, /nav-toggle/);                                    // drawer wiring in the spy init
   assert.doesNotMatch(css, /--open/);
 });
@@ -111,7 +119,7 @@ test('backdrop blur stays confined to the header glass material', () => {
   for (const m of blocks) {
     const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '');
     for (const part of selector.split(',').map((p) => p.trim()).filter(Boolean)) {
-      assert.match(part, /^\.nav(__[\w-]+)?( li)?(::before|::after)?$/, `blur only on header glass, found: ${part}`);
+      assert.match(part, /^(\.navbar \.[\w-]+|\.nav__mobile-menu)$/, `blur only on header glass, found: ${part}`);
     }
   }
 });
