@@ -1541,12 +1541,14 @@ const DEFAULT_SITE = {
     start();
   }
 
-  /* ---------- پرده لودر سینمایی دو تکه (Split-Shutter Loader) ---------- */
-  function initCinemaLoader() {
+  /* ---------- لودر بادبان سینمایی (Sail Reveal Loader) ---------- */
+  function initSailLoader() {
     const loader = $("#loader");
-    const arc = $("#loader-arc");
     const pctEl = $("#loader-pct");
-    const CIRC = 339.292;
+    const mark = $("#sail-mark");
+    const flag = $("#sail-flag");
+    const flash = $("#sail-flash");
+    const bands = loader ? $$(".sail-band", loader) : [];
 
     const revealHeroNow = () => {
       document.documentElement.classList.add("is-ready");
@@ -1558,29 +1560,111 @@ const DEFAULT_SITE = {
 
     if (!loader) { revealHeroNow(); return; }
 
-    let prog = 0;
-    const t0 = performance.now();
-    const MIN_MS = 1050;
-
-    const finish = () => {
-      if (arc) arc.style.strokeDashoffset = "0";
-      if (pctEl) pctEl.textContent = fa(100) + "٪";
-      loader.classList.add("is-parting");
-      setTimeout(() => {
-        loader.classList.add("is-open");
-        revealHeroNow();
-        setTimeout(() => loader.remove(), 1200);
-      }, 280);
+    const finishNow = () => {
+      loader.classList.add("is-done");
+      loader.style.opacity = "0";
+      revealHeroNow();
+      setTimeout(() => loader.remove(), 450);
     };
 
-    const tick = (now) => {
-      prog = Math.min(100, prog + (100 - prog) * 0.11 + 1.8);
-      const rounded = Math.round(prog);
-      if (arc) arc.style.strokeDashoffset = String(CIRC * (1 - prog / 100));
-      if (pctEl) pctEl.textContent = fa(rounded) + "٪";
+    // حرکت کمتر: بدون پرواز و بادبان، فقط محو کوتاه
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finishNow(); return; }
 
-      if (prog >= 99.2 && now - t0 >= MIN_MS) finish();
-      else requestAnimationFrame(tick);
+    const FLY_END = 780;
+    const UNFURL_START = 680;
+    const UNFURL_END = 1650;
+    const SPLIT_END = 2450;
+    const t0 = performance.now();
+    let done = false;
+    let revealed = false;
+
+    const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const quad = (a, b, c, t) => {
+      const u = 1 - t;
+      return u * u * a + 2 * u * t * b + t * t * c;
+    };
+
+    const placeMark = (x, y, angle, scale = 1, opacity = 1) => {
+      if (!mark) return;
+      mark.style.opacity = String(opacity);
+      mark.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${scale})`;
+    };
+
+    const finishAll = () => {
+      if (done) return;
+      done = true;
+      if (!revealed) { revealed = true; revealHeroNow(); }
+      loader.classList.add("is-done");
+      setTimeout(() => loader.remove(), 350);
+    };
+
+    // شبکه‌ای امن: اگر فریم‌ها متوقف شوند (تب پنهان)، لودر برای همیشه روی صفحه نمی‌ماند
+    setTimeout(finishAll, 4200);
+    // با کلیک/لمس روی لودر مستقیم به فاز خروج برو
+    loader.addEventListener("pointerdown", () => { skipTo = performance.now(); }, { once: true });
+    let skipTo = 0;
+
+    const tick = (now) => {
+      if (done) return;
+      let t = now - t0;
+      if (skipTo && t < UNFURL_END) t = UNFURL_END + (now - skipTo);
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+
+      if (t > 180) loader.classList.add("is-brand");
+
+      // فاز ۱: پرواز نشانگر تا نقطه لنگر (سمت چپ، مرکز عمودی)
+      if (t < FLY_END) {
+        const p = easeOut(clamp01(t / FLY_END));
+        const x = quad(.10 * W, .015 * W, .045 * W, p);
+        const y = quad(.06 * H, .34 * H, .50 * H, p);
+        const dx = 2 * (1 - p) * (.015 * W - .10 * W) + 2 * p * (.045 * W - .015 * W);
+        const dy = 2 * (1 - p) * (.34 * H - .06 * H) + 2 * p * (.50 * H - .34 * H);
+        placeMark(x, y, Math.atan2(dy, dx) * 180 / Math.PI);
+        if (pctEl) pctEl.textContent = fa(Math.round(clamp01(t / UNFURL_END) * 100)) + "٪";
+        requestAnimationFrame(tick);
+        return;
+      }
+
+      // فاز ۲: بادبان از نقطه لنگر باز می‌شود؛ نشانگر روی نوک آن سوار است
+      if (t < UNFURL_END) {
+        const p = clamp01((t - UNFURL_START) / (UNFURL_END - UNFURL_START));
+        const e = easeInOut(p);
+        const sx = .04 + .96 * e;
+        const sy = .16 + .84 * easeOut(p);
+        const flutter = Math.sin(p * Math.PI * 2) * 1.1 * (1 - p);
+        if (flag) flag.style.transform = `scale(${sx}, ${sy}) rotate(${flutter}deg)`;
+        const tipX = sx * W;
+        const tipY = .50 * H + Math.sin(p * Math.PI * 2) * 8 * (1 - p);
+        const turn = 1 - clamp01(p / .3);
+        placeMark(tipX, tipY, 78 * turn, 1, 1);
+        if (pctEl) pctEl.textContent = fa(Math.round(clamp01(t / UNFURL_END) * 100)) + "٪";
+        requestAnimationFrame(tick);
+        return;
+      }
+
+      // فاز ۳: لایه‌های بادبان از هم جدا می‌شوند و صفحه اصلی از وسط رو می‌شود
+      if (!revealed) {
+        revealed = true;
+        if (pctEl) pctEl.textContent = fa(100) + "٪";
+        if (flash) flash.classList.add("is-on");
+        loader.classList.remove("is-brand");
+        loader.classList.add("is-clear", "is-done");
+        revealHeroNow();
+      }
+      const p = clamp01((t - UNFURL_END) / (SPLIT_END - UNFURL_END));
+      const e = easeInOut(p);
+      const shifts = [-115, -48, 48, 115];
+      bands.forEach((band, i) => {
+        band.style.transform = `translate3d(0, ${shifts[i] * e}%, 0)`;
+        band.style.opacity = String(clamp01(1 - Math.pow(p, 1.4)));
+      });
+      if (flag) flag.style.opacity = String(p > .55 ? clamp01(1 - (p - .55) / .45) : 1);
+      placeMark(W, .5 * H, 0, 1 + p * .8, clamp01(1 - p * 1.6));
+      if (p >= 1) { finishAll(); return; }
+      requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
@@ -1610,7 +1694,7 @@ const DEFAULT_SITE = {
     initCinemaCursor();
     initGoldCanvas();
     initScrollytellingLoop();
-    initCinemaLoader();
+    initSailLoader();
 
     if ("BroadcastChannel" in window) {
       const ch = new BroadcastChannel("pf:sync");
