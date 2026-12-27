@@ -61,7 +61,7 @@ test('the fixed header uses a liquid-glass material', () => {
   assert.ok(nav, '.nav block should exist');
   assert.match(nav[0], /backdrop-filter:\s*blur\([^)]*\)\s*saturate/);
   assert.match(nav[0], /var\(--glass-bg\)/);
-  assert.match(nav[0], /blur\(44px\) saturate\(185%\)/);  // heavy frosted blur, site-tinted
+  assert.match(nav[0], /blur\(88px\) saturate\(185%\)/);  // heavy frosted blur, site-tinted
   const pill = css.match(/\.nav__pill \{[^}]*\}/);
   assert.ok(pill, '.nav__pill block should exist');
   assert.match(pill[0], /backdrop-filter:\s*blur/);
