@@ -324,8 +324,8 @@ ul, ol { list-style: none; }
 .load-num {
   min-width: 2.4em;
   text-align: center;
-  font-family: Georgia, "Times New Roman", Times, serif;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(21px, 2.3vw, 32px);
   line-height: 1;
   letter-spacing: .01em;
