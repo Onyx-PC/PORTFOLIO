@@ -56,12 +56,15 @@ test('sections that are missing from the page are skipped instead of breaking th
   assert.equal(pick([], 900, false, 'hero'), 'hero');
 });
 
-test('the fixed header never asks the GPU to blur the page behind it', () => {
+test('the fixed header uses the RASSA-style liquid-glass bar material', () => {
   const nav = css.match(/\.nav \{[^}]*\}/);
   assert.ok(nav, '.nav block should exist');
-  assert.doesNotMatch(nav[0], /backdrop-filter/);
+  assert.match(nav[0], /backdrop-filter:\s*blur\(8px\)/);          // blur fallback layer
+  assert.match(css, /backdrop-filter:\s*url\(#miim-nav-glass\)/); // SVG refraction layer
+  assert.match(css, /\.nav::before \{[^}]*var\(--nav-glass-tint\)/);
   const pill = css.match(/\.nav__pill \{[^}]*\}/);
   assert.ok(pill, '.nav__pill block should exist');
+  assert.match(pill[0], /var\(--nav-pill-bg\)/);
   // An overshooting spring on width+transform made the pill wobble between links.
   assert.doesNotMatch(pill[0], /ease-spring/);
 });
@@ -99,8 +102,15 @@ test('the sliding pill follows a link onto a second row', () => {
   assert.match(source, /translate\(\$\{box\.x\}px, \$\{box\.y\}px\)/);
 });
 
-test('no frosted glass is left anywhere: every backdrop blur re-renders on scroll', () => {
-  assert.equal((css.match(/backdrop-filter:\s*blur/g) || []).length, 0);
+test('backdrop blur stays confined to the header glass material', () => {
+  const blocks = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /backdrop-filter:\s*blur/.test(m[2]));
+  assert.ok(blocks.length >= 3 && blocks.length <= 8, `expected only header glass blocks, found ${blocks.length}`);
+  for (const m of blocks) {
+    const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const part of selector.split(',').map((p) => p.trim()).filter(Boolean)) {
+      assert.match(part, /^\.nav(__\w+)?(::before|::after)?$/, `blur only on header glass, found: ${part}`);
+    }
+  }
 });
 
 test('decorative keyframes never animate layout properties', () => {
