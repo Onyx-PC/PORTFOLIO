@@ -33,10 +33,6 @@
   --surface-solid: #13131a;
   --nav-bg: rgba(12, 12, 17, 0.72);
   --nav-solid: rgba(12, 12, 17, 0.94);
-  --nav-glass-tint: rgba(13, 14, 18, 0.78);
-  --nav-glass-ring: linear-gradient(180deg, rgba(255, 244, 214, 0.14), rgba(255, 244, 214, 0.045));
-  --nav-pill-bg: radial-gradient(63% 160% at 65% -56%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-  --nav-pill-border: rgba(255, 255, 255, 0.09);
 
   --txt-1: #f8f5ef;
   --txt-2: #bbb5a8;
@@ -88,10 +84,6 @@
   --surface-solid: #ffffff;
   --nav-bg: rgba(252, 249, 244, 0.8);
   --nav-solid: rgba(252, 249, 244, 0.96);
-  --nav-glass-tint: rgba(255, 255, 255, 0.68);
-  --nav-glass-ring: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(180, 158, 105, 0.18));
-  --nav-pill-bg: radial-gradient(63% 160% at 65% -56%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.28));
-  --nav-pill-border: rgba(22, 20, 17, 0.08);
 
   --txt-1: #161411;
   --txt-2: #4e483f;
@@ -347,46 +339,15 @@ ul, ol { list-style: none; }
 .loader.is-open .load-num { opacity: 0; transform: scale(.97); }
 .loader.is-open .load-line i { opacity: 0; }
 
-/* ---------- ۲. هدر: کامپوننت واقعی هدر RASSA (لایه‌های شیشه‌ای + مدالیون لوگو + دکمه‌ها) ---------- */
-/* فونت‌های واقعی هدر RASSA */
-@font-face {
-  font-family: "Peyda";
-  src: url("font/PeydaFaNum-Regular.ttf") format("truetype");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Peyda";
-  src: url("font/PeydaFaNum-Medium.ttf") format("truetype");
-  font-weight: 500; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Peyda";
-  src: url("font/PeydaFaNum-SemiBold.ttf") format("truetype");
-  font-weight: 600; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Peyda";
-  src: url("font/PeydaFaNum-Bold.ttf") format("truetype");
-  font-weight: 700; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Rokh";
-  src: url("font/RokhFaNum-Regular.ttf") format("truetype");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Rokh";
-  src: url("font/RokhFaNum-Bold.ttf") format("truetype");
-  font-weight: 700; font-style: normal; font-display: swap;
-}
+/* ---------- ۲. هدر کپسولی نرم شناور (دقیقاً با حس نرم و روان قبلی + قرص لغزنده مایع) ---------- */
 .site-header {
   position: fixed;
-  top: 32px;
+  top: clamp(14px, 2.2vh, 24px);
   inset-inline: 0;
   z-index: 80;
   display: flex;
   justify-content: center;
-  padding-inline: 0;
+  padding-inline: 12px;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(0, -22px, 0);
@@ -397,323 +358,122 @@ html.is-ready .site-header {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
-/* نوار اصلی — همان کلاس‌های واقعی RASSA؛ ابعاد از روی همان‌ها:
-   fixed top-8 h-[68px] rounded-2xl px-4 z-[60]، نردبان عرض واقعی. جایگذاری fixed/top-8
-   عملاً توسط .site-header انجام می‌شود (ورود سینمایی لودر هم همان را انیمیت می‌کند). */
-.navbar {
-  position: relative;
-  isolation: isolate;
+.nav {
   pointer-events: auto;
-  display: flex;
-  align-items: center;
-  height: 68px;
-  padding-inline: 16px;
-  border-radius: 16px;
-  color: #EFF2F8;
-  width: 97%;
-}
-@media (min-width: 768px) { .navbar { width: 80%; } }
-@media (min-width: 1024px) { .navbar { width: 88%; } }
-@media (min-width: 1152px) { .navbar { width: 83%; } }
-@media (min-width: 1536px) { .navbar { width: 88%; } }
-@media (min-width: 1920px) { .navbar { width: 74%; } }
-@media (min-width: 2240px) { .navbar { width: 67%; } }
-@media (min-width: 2560px) { .navbar { width: 59%; } }
-@media (min-width: 2880px) { .navbar { width: 54%; } }
-@media (min-width: 3200px) { .navbar { width: 47%; } }
-@media (min-width: 3520px) { .navbar { width: 45%; } }
-@media (min-width: 3840px) { .navbar { width: 38%; } }
-/* یوتیلیتی‌های واقعیِ به‌کاررفته در مارکاپ منتقل‌شده */
-.navbar .flex { display: flex; }
-.navbar .items-center { align-items: center; }
-.navbar .justify-center { justify-content: center; }
-.navbar .relative { position: relative; }
-.navbar .absolute { position: absolute; }
-.navbar .inset-0 { inset: 0; }
-.navbar .hidden { display: none; }
-.navbar .h-full { height: 100%; }
-.navbar .gap-2 { gap: 0.5rem; }
-.navbar .gap-8 { gap: 2rem; }
-.navbar .ms-8 { margin-inline-start: 2rem; }
-.navbar .ms-auto { margin-inline-start: auto; }
-.navbar .rounded-full { border-radius: 9999px; }
-.navbar .rounded-2xl { border-radius: 1rem; }
-.navbar .rounded-\[7px\] { border-radius: 7px; }
-.navbar .rounded-\[12px\] { border-radius: 12px; }
-.navbar .rounded-\[inherit\] { border-radius: inherit; }
-.navbar .left-1\/2 { left: 50%; }
-.navbar .-translate-x-1\/2 { transform: translateX(-50%); }
-.navbar .size-1 { width: 0.25rem; height: 0.25rem; }
-.navbar .bg-light { background-color: #EFF2F8; }
-.navbar .size-\[16px\] { width: 16px; height: 16px; }
-.navbar .size-\[18px\] { width: 18px; height: 18px; }
-.navbar .size-\[32px\] { width: 32px; height: 32px; }
-.navbar .size-\[85px\] { width: 85px; height: 85px; }
-.navbar .size-\[85\%\] { width: 85%; height: 85%; }
-.navbar .size-full { width: 100%; height: 100%; }
-.navbar .w-\[61px\] { width: 61px; }
-.navbar .h-\[52px\] { height: 52px; }
-.navbar .object-cover { object-fit: cover; }
-.navbar .-top-4 { top: -1rem; }
-.navbar .-bottom-2 { bottom: -0.5rem; }
-.navbar .bottom-2 { bottom: 0.5rem; }
-.navbar .z-10 { z-index: 10; }
-.navbar .z-20 { z-index: 20; }
-.navbar .-z-10 { z-index: -10; }
-.navbar .pointer-events-none { pointer-events: none; }
-.navbar .overflow-hidden { overflow: hidden; }
-.navbar .m-auto { margin: auto; }
-@media (min-width: 768px) {
-  .navbar .md\:size-\[100px\] { width: 100px; height: 100px; }
-  .navbar .md\:w-\[68px\] { width: 68px; }
-  .navbar .md\:h-\[58px\] { height: 58px; }
-}
-@media (min-width: 1152px) {
-  .navbar .xll\:flex { display: flex; }
-  .navbar .xll\:block { display: block; }
-  .navbar .xll\:hidden { display: none; }
-  .navbar .xll\:relative { position: relative; }
-  .navbar .xll\:left-0 { left: 0; }
-  .navbar .xll\:translate-x-0 { transform: none; }
-}
-/* فونت‌های یوتیلیتی واقعی */
-.navbar .font-peyda { font-family: "Peyda", "Peyda Fallback", sans-serif; }
-.navbar .font-rokh { font-family: "Rokh", "Rokh Fallback", sans-serif; }
-/* لایه پس‌زمینه شیشه‌ای واقعی (navbar-bg) + خط ناچ */
-.navbar .navbar-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 16px;
-  background: #11151BCC;
-  backdrop-filter: blur(3.5px) saturate(150%);
-  -webkit-backdrop-filter: blur(3.5px) saturate(150%);
-  box-shadow: inset 1.6px -1.1px 20.5px rgba(255, 255, 255, 0.096), inset -1.6px 1.1px 26.7px rgba(0, 0, 0, 0.11), 0 14px 36px -14px rgba(0, 0, 0, 0.5);
-}
-.navbar .navbar-notch-border {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 16px;
-  pointer-events: none;
-  padding: var(--notch-border-w, 1px);
-  background: linear-gradient(180deg, #EFF2F81A 0%, #EFF2F80A 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-@supports (backdrop-filter: url(#miim-nav-glass)) {
-  .navbar .navbar-bg { backdrop-filter: url(#miim-nav-glass); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .navbar .navbar-bg { background: rgba(17, 21, 27, 0.94); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .navbar .navbar-bg, .navbar .nav__tool, .navbar .nav__cta, .navbar .nav__lang-btn, .nav__mobile-menu { backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .navbar .navbar-bg { background: rgba(17, 21, 27, 0.94); }
-}
-/* مدالیون لوگو (badge واقعی: دایره ۸۵/۱۰۰px، دیسک داخلی ‎85%‎) */
-.navbar .nav__brand {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 85%;
-  height: 85%;
-  border-radius: 9999px;
-  background: #11151B;
-  color: #EFF2F8;
-  flex-shrink: 0;
-}
-.navbar .nav__brand img { border-radius: 7px; }
-/* منوی دسکتاپ واقعی */
-.navbar .nav__menu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.navbar .nav__menu li { position: relative; height: 100%; display: flex; align-items: center; }
-.navbar .nav__pill { display: none; }
-.navbar .nav__link {
-  font-family: "Peyda", "Peyda Fallback", sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(239, 242, 248, 0.6);
-  white-space: nowrap;
-  padding: 6px 2px;
-  transition: color 0.3s;
-}
-.navbar .nav__link:hover { color: #EFF2F8; }
-.navbar .nav__link.is-active {
-  background: linear-gradient(180deg, rgba(239, 242, 248, 0.8) 60%, #EFF2F8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* نشان ناچ بالای لینک فعال + نقطه + هاله نور caret (Navbar-light.webp واقعی) */
-.navbar .nav__bead, .navbar .nav__dot {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s, visibility 0.35s;
-}
-.navbar .nav__menu li:has(> .nav__link.is-active) .nav__bead,
-.navbar .nav__menu li:has(> .nav__link.is-active) .nav__dot { opacity: 1; visibility: visible; }
-.navbar .nav__caret {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%) scale(2, 1.7);
-  width: 48px;
-  height: auto;
-  max-width: none;
-  z-index: 10;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.navbar .nav__menu li:hover .nav__caret,
-.navbar .nav__menu li:focus-within .nav__caret,
-.navbar .nav__menu li:has(> .nav__link.is-active) .nav__caret {
-  opacity: 1;
-  animation: nav-caret-blink 1.8s ease-in-out infinite;
-}
-@keyframes nav-caret-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-/* دکمه‌های شیشه‌ای سمت راست (همان گرادیان شعاعی واقعی) */
-.navbar .nav__tool {
-  height: 44px;
-  min-width: 44px;
-  width: auto;
-  padding: 0 12px;
-  border-radius: 12px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid rgba(239, 242, 248, 0.05);
-  background: radial-gradient(62.85% 157.27% at 65% -55.68%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.012));
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #EFF2F8;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  gap: 6px;
+  padding: 7px 9px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--nav-solid);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 16px 48px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema), box-shadow 0.35s;
+}
+.nav:hover {
+  border-color: var(--stroke-hi);
+}
+.nav__brand {
+  width: clamp(28px, 2.2vw + 22px, 38px);
+  height: clamp(28px, 2.2vw + 22px, 38px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 6px;
   flex-shrink: 0;
-  transition: color 0.28s, background-color 0.28s, border-color 0.28s, box-shadow 0.28s;
+  background: radial-gradient(circle at 30% 30%, var(--gold-soft-2), var(--gold-soft));
+  border: 1px solid var(--stroke-hi);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
 }
-.navbar .nav__tool:hover {
-  color: #FFFFFF;
-  border-color: rgba(68, 199, 199, 0.44);
-  background: radial-gradient(62.85% 157.27% at 65% -55.68%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+.nav__brand:hover {
+  box-shadow: 0 0 22px var(--gold-glow);
 }
-.navbar .nav__toggle {
-  height: 44px;
-  width: 44px;
+.nav__logo-img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+
+.nav__menu {
+  position: relative;
+  display: flex;
   align-items: center;
   justify-content: center;
-  color: #EFF2F8;
+  flex-wrap: wrap;              /* narrow screens wrap onto a second line instead of scrolling */
+  min-width: 0;
+  gap: 2px;
+}
+.nav__menu::-webkit-scrollbar { display: none; }
+
+/* قرص لغزنده مایع پشت لینک‌های منو */
+.nav__pill {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  right: auto;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-soft-2), rgba(224, 175, 83, 0.09));
+  border: 1px solid var(--stroke-hi);
+  box-shadow: 0 6px 22px -6px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.32s var(--ease-out), width 0.32s var(--ease-out), height 0.32s var(--ease-out), opacity 0.2s ease;
+  will-change: transform;
+  pointer-events: none;
+  opacity: 0;
+}
+.nav__link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 8px clamp(6px, 1.15vw, 15px);
+  border-radius: 999px;
+  font-size: clamp(11.2px, 0.42vw + 9.6px, 13.5px);
+  font-weight: 500;
+  color: var(--txt-2);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-out);
+}
+.nav__link:hover { color: var(--txt-1); }
+.nav__link.is-active {
+  color: var(--gold);
+  font-weight: 700;
+}
+[data-theme="dark"] .nav__link.is-active { color: var(--gold-hi); }
+
+.nav__extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline-start: 4px;
+  border-inline-start: 1px solid var(--stroke);
+}
+.nav__tool {
+  width: clamp(29px, 2vw + 22px, 35px);
+  height: clamp(29px, 2vw + 22px, 35px);
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--txt-2);
+  display: grid;
+  place-items: center;
   cursor: pointer;
   flex-shrink: 0;
+  transition: color 0.28s, background-color 0.28s, border-color 0.28s, transform 0.32s var(--ease-spring);
 }
-.navbar .nav__toggle svg { width: 20px; height: 20px; }
+.nav__tool:hover {
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-color: var(--stroke-hi);
+}
 .theme-toggle [data-icon="sun"] { display: block; }
 .theme-toggle [data-icon="moon"] { display: none; }
 [data-theme="light"] .theme-toggle [data-icon="sun"] { display: none; }
 [data-theme="light"] .theme-toggle [data-icon="moon"] { display: block; }
-/* انتخابگر زبان واقعی (فارسی) */
-.navbar .nav__lang-btn {
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.02);
-  background: radial-gradient(66.02% 100% at 50% 0%, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02));
-  color: #EFF2F8;
-  font-family: "Peyda", "Peyda Fallback", sans-serif;
-  font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: opacity 0.3s;
-}
-.navbar .nav__lang-btn:hover { opacity: 0.85; }
-.navbar .nav__lang-btn img { width: 20px; height: 20px; border-radius: 9999px; object-fit: cover; flex-shrink: 0; }
-.navbar .nav__lang-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-@media (min-width: 768px) {
-  .navbar .nav__lang-btn { width: 115px; justify-content: space-between; }
-}
-/* دکمه شروع همکاری واقعی (CTA فیروزه‌ای + درخشش متحرک) */
-.navbar .nav__cta-wrap { position: relative; flex-shrink: 0; }
-.navbar .nav__cta {
-  height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid rgba(68, 199, 199, 0.44);
-  background: radial-gradient(66.02% 100% at 50% 0%, rgba(47, 156, 156, 0.4) 0%, rgba(47, 156, 156, 0.02) 100%);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  box-shadow: inset 0 16px 32px rgba(0, 0, 0, 0.08);
-  color: #EFF2F8;
-  font-family: "Rokh", "Rokh Fallback", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
-}
-.navbar .nav__cta:hover {
-  border-color: rgba(68, 199, 199, 0.8);
-  background: radial-gradient(62.85% 157.27% at 65% -55.68%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.012));
-  box-shadow: 0 0 6.4px rgba(30, 102, 102, 0.37), inset 0 16px 32px rgba(0, 0, 0, 0.08);
-}
-.navbar .nav__shine { animation: nav-shine 14s linear infinite; }
-@keyframes nav-shine { 0% { background-position: 0% 0%; } 100% { background-position: 300% 300%; } }
-@media (max-width: 430px) {
-  .navbar .nav__admin span { display: none; }
-  .navbar .nav__cta { padding-inline: 10px; font-size: 14px; }
-}
-/* کشوی موبایل (زیر نوار) */
-.nav__mobile-menu {
-  position: absolute;
-  top: calc(100% + 12px);
-  inset-inline: 0;
-  z-index: 40;
-  padding: 10px;
-  border-radius: 16px;
-  background: rgba(17, 21, 27, 0.88);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(239, 242, 248, 0.08);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), visibility 0.3s;
-}
-.nav__mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; }
-.nav__mlink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 14px;
-  border-radius: 12px;
-  color: rgba(239, 242, 248, 0.72);
-  font-size: 15px;
-  font-weight: 600;
-  transition: background-color 0.25s, color 0.25s;
-}
-.nav__mlink:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
-.nav__mlink.is-active {
-  color: #EFF2F8;
-  background: radial-gradient(63% 157% at 65% -56%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-}
-@media (min-width: 1152px) {
-  .nav__mobile-menu { display: none; }
+
+@media (max-width: 680px) {
+  .nav { padding: 6px 8px; gap: 4px; }
+  .nav__link { padding: 7px 10px; font-size: 12px; }
+  .nav__brand { width: 34px; height: 34px; }
+  .nav__tool { width: 32px; height: 32px; }
 }
 
 /* ---------- تایپوگرافی و دکمه‌های مغناطیسی ---------- */
@@ -2110,6 +1870,10 @@ html.is-ready .hero__reveal {
 .site-toast.is-in { opacity: 1; transform: translateY(0); }
 
 
+/* Explicit, discoverable command-room entry on desktop and mobile. */
+.nav__tool.nav__admin { width: auto; min-width: 90px; padding: 0 12px; border-radius: 999px; display: inline-flex; gap: 7px; font-size: 11px; color: var(--gold); background: var(--gold-soft); border-color: var(--stroke-hi); white-space: nowrap; }
+@media (max-width: 520px) { .nav__tool.nav__admin { min-width: 72px; padding-inline: 8px; gap: 4px; font-size: 10px; } }
+
 /* Public text/image selection deterrents, not DRM. Exclude the admin workspace. */
 body:not(.admin-page) { -webkit-user-select: none; user-select: none; }
 input, textarea, select, [contenteditable]:not([contenteditable="false"]),
@@ -2148,6 +1912,39 @@ img, picture, .stage-card, .work-tile, .portrait-arch, .case-modal__media {
   [data-cinematic] { filter: none; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
   [data-cinematic].is-visible { filter: none; }
   .word-inner { filter: none; transition: transform 0.7s var(--ease-cinema), opacity 0.6s var(--ease-out); }
+}
+
+/* ---------- هدر کپسولی: در هر عرضی کامل دیده می‌شود، بدون سرریز افقی ---------- */
+@media (max-width: 640px) {
+  /* دو ردیف قطعی: ردیف اول لوگو + ابزارها، ردیف دوم لینک‌ها با عرض کامل.
+     این‌طوری هیچ‌وقت محتوا از کپسول بیرون نمی‌زند، چون لینک‌ها در عرض خودشان می‌پیچند. */
+  .nav {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 20px;
+  }
+  .nav__menu {
+    order: 3;
+    flex: 1 0 100%;          /* ردیف اختصاصی لینک‌ها */
+    min-width: 0;
+    column-gap: 1px;
+    row-gap: 1px;
+  }
+  .nav__link { padding: 6px; font-size: 11px; line-height: 1.45; }
+  .nav__extra { border-inline-start: 0; padding-inline-start: 0; gap: 4px; }
+  .nav__tool.nav__admin { min-width: 0; padding-inline: 8px; gap: 4px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .nav { padding: 5px 6px; }
+  .nav__link { padding: 6px 5px; font-size: 10.6px; }
+  .nav__brand { width: 26px; height: 26px; padding: 4px; }
+  .nav__tool { width: 26px; height: 26px; }
+  .nav__tool.nav__admin { width: 26px; padding: 0; }
+  .nav__tool.nav__admin span { display: none; }   /* آیکون می‌ماند، برچسب برای صفحه‌خوان‌ها هست */
 }
 
 /* Anchor targets must clear the floating header, whichever link was clicked. */
