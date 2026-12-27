@@ -279,7 +279,7 @@ ul, ol { list-style: none; }
   box-shadow: 0 0 14px var(--gold-glow);
 }
 
-/* ---------- لودر بادبان سینمایی (Sail Reveal Loader) ---------- */
+/* ---------- لودر عدد مرکزی (Center Number Loader) ---------- */
 .loader {
   position: fixed;
   inset: 0;
@@ -287,130 +287,68 @@ ul, ol { list-style: none; }
   overflow: hidden;
   pointer-events: all;
 }
-.loader::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 90% at 50% 38%, #12121a 0%, #070709 62%, #050506 100%);
-  opacity: 1;
-  transition: opacity .85s ease;
-}
-.loader.is-clear::before { opacity: 0; }
-.loader.is-done { pointer-events: none; }
-.sail-flag {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  transform-origin: 0% 50%;
-  transform: scale(.04, .16);
-  clip-path: polygon(0% 0%, 60% 3%, 82% 15%, 100% 50%, 82% 85%, 60% 97%, 0% 100%);
-  will-change: transform, opacity;
-}
-.sail-band { position: absolute; inset-inline: 0; will-change: transform, opacity; }
-.sail-band--1 {
-  top: -3%; height: 37%;
-  background-color: #9a6414;
-  background-image:
-    linear-gradient(rgba(250, 224, 162, .22) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(250, 224, 162, .16) 2px, transparent 2px),
-    linear-gradient(180deg, #b47e20, #8a5510);
-  background-size: 54px 26px, 54px 26px, 100% 100%;
-  background-position: 0 0, 27px 13px, 0 0;
-  clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 88%, 68% 77%, 48% 94%, 30% 81%, 14% 90%, 0 82%);
-}
-.sail-band--2 {
-  top: 26%; height: 31%;
-  background-color: #e0af53;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, .42) 1.6px, transparent 1.8px),
-    linear-gradient(180deg, #eec27a, #d29a35);
-  background-size: 15px 15px, 100% 100%;
-  clip-path: polygon(0 12%, 14% 4%, 30% 14%, 48% 2%, 68% 12%, 86% 4%, 100% 14%, 100% 84%, 84% 96%, 64% 86%, 44% 98%, 24% 88%, 0 96%);
-}
-.sail-band--3 {
-  top: 48%; height: 31%;
-  background-color: #f8f5ef;
-  background-image:
-    linear-gradient(rgba(180, 126, 32, .16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(180, 126, 32, .16) 1px, transparent 1px),
-    linear-gradient(180deg, #fdfaf3, #efe7d3);
-  background-size: 28px 28px, 28px 28px, 100% 100%;
-  clip-path: polygon(0 10%, 16% 20%, 34% 8%, 52% 18%, 70% 8%, 86% 16%, 100% 8%, 100% 86%, 82% 96%, 62% 86%, 42% 98%, 22% 88%, 0 94%);
-}
-.sail-band--4 {
-  top: 69%; height: 35%;
-  background-color: #0d1521;
-  background-image:
-    linear-gradient(rgba(224, 175, 83, .22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(224, 175, 83, .22) 1px, transparent 1px),
-    linear-gradient(180deg, #16222f, #0a1018);
-  background-size: 26px 26px, 26px 26px, 100% 100%;
-  clip-path: polygon(0 22%, 16% 10%, 34% 20%, 52% 8%, 70% 18%, 86% 10%, 100% 20%, 100% 100%, 0 100%);
-}
-.sail-flash {
-  position: absolute;
-  top: 50%; right: 0;
-  width: 130px; height: 130px;
-  margin: -65px -65px 0 0;
-  border-radius: 50%;
-  border: 2px solid rgba(250, 224, 162, .9);
-  box-shadow: 0 0 34px rgba(224, 175, 83, .65), inset 0 0 22px rgba(224, 175, 83, .4);
-  opacity: 0;
-  z-index: 6;
-  pointer-events: none;
-}
-.sail-flash.is-on { animation: sail-flash .55s var(--ease-out) forwards; }
-@keyframes sail-flash {
-  0% { opacity: .95; transform: scale(.18); }
-  100% { opacity: 0; transform: scale(2.1); }
-}
-.loader__brand {
+.load-panel {
   position: absolute;
   inset-inline: 0;
-  bottom: 8vh;
-  z-index: 2;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  color: #f8f5ef;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity .5s ease, transform .6s var(--ease-cinema);
+  height: 50.5%;
+  background: #060607;
+  transition: transform 1s var(--ease-curtain);
+  will-change: transform;
 }
-.loader.is-brand .loader__brand { opacity: 1; transform: none; }
-.sail-brand__logo {
-  width: 44px; height: 44px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 16px rgba(224, 175, 83, .35));
-}
-.sail-brand__title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.sail-brand__meta {
+.load-panel--top { top: 0; }
+.load-panel--bottom { bottom: 0; }
+.loader.is-open .load-panel--top { transform: translateY(-102%); }
+.loader.is-open .load-panel--bottom { transform: translateY(102%); }
+.loader.is-done { pointer-events: none; }
+.load-core {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 11.5px;
-  letter-spacing: .22em;
-  color: rgba(248, 245, 239, .58);
+  direction: ltr;
+  z-index: 2;
 }
-.loader__pct { letter-spacing: 0; font-weight: 700; color: #e0af53; font-size: 13px; }
-.sail-mark {
+.load-line { flex: 1 1 0; height: 2px; position: relative; }
+.load-line i {
   position: absolute;
-  top: 0; left: 0;
-  width: 34px; height: 34px;
-  margin: -17px 0 0 -17px;
-  z-index: 5;
-  pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(224, 175, 83, .8));
+  inset: 0;
+  display: block;
+  transform: scaleX(0);
   will-change: transform, opacity;
+  transition: opacity .3s ease, box-shadow .3s ease;
+  box-shadow: 0 0 12px rgba(224, 175, 83, .45);
 }
-.sail-mark svg { width: 100%; height: 100%; display: block; }
+.load-line--left i {
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, #8a5510, #e0af53 75%, #fae0a2);
+}
+.load-line--right i {
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #fae0a2, #e0af53 25%, #8a5510);
+}
+.loader.is-full .load-line i { box-shadow: 0 0 24px rgba(224, 175, 83, .85); }
+.load-num {
+  min-width: 2.9em;
+  padding-inline: .18em;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(76px, 13vw, 168px);
+  line-height: 1;
+  color: #f8f5ef;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: scale(.92);
+  transition: opacity .45s ease, transform .6s var(--ease-cinema);
+}
+.loader.is-in .load-num { opacity: 1; transform: none; }
+.loader.is-open .load-num { opacity: 0; transform: scale(.96); }
+.loader.is-open .load-line i { opacity: 0; }
+.load-pct-sign {
+  font-size: .3em;
+  color: #e0af53;
+  margin-inline-start: .06em;
+}
 
 /* ---------- ۲. هدر کپسولی نرم شناور (دقیقاً با حس نرم و روان قبلی + قرص لغزنده مایع) ---------- */
 .site-header {

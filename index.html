@@ -20,7 +20,7 @@
   </script>
   <link rel="preload" href="font/Doran.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="font/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=c7e8d8a1dbba">
+  <link rel="stylesheet" href="style.css?v=8c9006ec4cf4">
 </head>
 <body class="is-loading">
 
@@ -42,34 +42,14 @@
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-ring__txt" id="cursor-txt"></span></div>
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
-  <!-- لودر بادبان سینمایی: نشانگر طلایی تا نقطه لنگر پرواز می‌کند، بادبان موج‌دار باز می‌شود و صفحه را رو می‌کند -->
+  <!-- لودر عدد مرکزی: صفحه مشکی، عدد در نقطه مرکزی و خطی که به نسبت عدد از مرکز به دو طرف کشیده می‌شود -->
   <div class="loader" id="loader" role="status" aria-label="در حال بارگذاری استودیو رسانه میم">
-    <div class="sail-flag" id="sail-flag" aria-hidden="true">
-      <div class="sail-band sail-band--1"></div>
-      <div class="sail-band sail-band--2"></div>
-      <div class="sail-band sail-band--3"></div>
-      <div class="sail-band sail-band--4"></div>
-    </div>
-    <div class="sail-flash" id="sail-flash" aria-hidden="true"></div>
-    <div class="loader__brand sail-brand">
-      <img src="Image/logo.png" alt="" class="sail-brand__logo" id="loader-logo">
-      <div class="sail-brand__title" data-bind="brand">رسانه میم</div>
-      <div class="sail-brand__meta">
-        <span>STUDIO REEL</span>
-        <span class="loader__pct" id="loader-pct" aria-hidden="true">۰٪</span>
-      </div>
-    </div>
-    <div class="sail-mark" id="sail-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <defs>
-          <linearGradient id="sailGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#fae0a2"></stop>
-            <stop offset=".55" stop-color="#e0af53"></stop>
-            <stop offset="1" stop-color="#b47e20"></stop>
-          </linearGradient>
-        </defs>
-        <path d="M11 7 L33 20 L11 33 Z" fill="url(#sailGold)"></path>
-      </svg>
+    <div class="load-panel load-panel--top" aria-hidden="true"></div>
+    <div class="load-panel load-panel--bottom" aria-hidden="true"></div>
+    <div class="load-core">
+      <div class="load-line load-line--left" aria-hidden="true"><i id="load-line-left"></i></div>
+      <div class="load-num" aria-hidden="true"><span id="loader-pct">۰</span><span class="load-pct-sign">٪</span></div>
+      <div class="load-line load-line--right" aria-hidden="true"><i id="load-line-right"></i></div>
     </div>
   </div>
 
@@ -96,7 +76,7 @@
           <svg data-icon="moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </button>
 
-        <a class="nav__tool nav__admin" href="admin/?v=ef32e9fa2d01" data-magnetic title="اتاق فرمان (پنل مدیریت)" aria-label="ورود به اتاق فرمان">
+        <a class="nav__tool nav__admin" href="admin/?v=9080eee1e13f" data-magnetic title="اتاق فرمان (پنل مدیریت)" aria-label="ورود به اتاق فرمان">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <span>ورود مدیر</span>
         </a>
@@ -534,6 +514,6 @@
   <script src="content.js?v=3fa7ca412251" defer></script>
   <script src="store.js?v=15ceb76922e5" defer></script>
   <script src="content-guard.js?v=9324333e174b" defer></script>
-  <script src="script.js?v=8fe8425d1ebd" defer></script>
+  <script src="script.js?v=640013d6fd1f" defer></script>
 </body>
 </html>
