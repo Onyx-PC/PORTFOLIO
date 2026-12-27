@@ -56,17 +56,20 @@ test('sections that are missing from the page are skipped instead of breaking th
   assert.equal(pick([], 900, false, 'hero'), 'hero');
 });
 
-test('the fixed header uses the RASSA-style liquid-glass bar material', () => {
+test('the fixed header is the exact RASSA liquid-glass bar', () => {
   const nav = css.match(/\.nav \{[^}]*\}/);
   assert.ok(nav, '.nav block should exist');
-  assert.match(nav[0], /backdrop-filter:\s*blur\(8px\)/);          // blur fallback layer
+  assert.match(nav[0], /height:\s*68px/);
+  assert.match(nav[0], /border-radius:\s*16px/);
+  assert.match(nav[0], /backdrop-filter:\s*blur\(3\.5px\)/);       // fallback tint blur
   assert.match(css, /backdrop-filter:\s*url\(#miim-nav-glass\)/); // SVG refraction layer
-  assert.match(css, /\.nav::before \{[^}]*var\(--nav-glass-tint\)/);
+  assert.match(css, /\.nav::before \{[^}]*#11151BCC/);
   const pill = css.match(/\.nav__pill \{[^}]*\}/);
   assert.ok(pill, '.nav__pill block should exist');
-  assert.match(pill[0], /var\(--nav-pill-bg\)/);
+  assert.match(pill[0], /opacity:\s*0\s*!important/); // RASSA shows no pill background
   // An overshooting spring on width+transform made the pill wobble between links.
   assert.doesNotMatch(pill[0], /ease-spring/);
+  assert.match(css, /\.nav__link:hover \{ color: #45D5C6; \}/);
 });
 
 test('anchor targets keep the floating header from covering section titles', () => {
@@ -81,19 +84,19 @@ test('the header spies on scroll once per animation frame and never reads layout
   assert.match(source, /function requestAnimationFrame|requestAnimationFrame\(spy\)/);
 });
 
-test('the header strip wraps on narrow screens instead of scrolling sideways', () => {
+test('narrow screens get the RASSA hamburger bar with a centered logo badge', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.doesNotMatch(html, /nav__toggle/);                 // no hamburger, the real header stays
-  const menu = css.match(/\.nav__menu \{[^}]*\}/)[0];
-  assert.match(menu, /flex-wrap: wrap/);
-  assert.doesNotMatch(menu, /overflow-x: auto/);
+  assert.match(html, /class="nav__tool nav__toggle"/);       // hamburger button (mobile only)
+  assert.match(html, /id="nav-toggle"[^>]*aria-expanded="false"/);
+  assert.match(html, /id="nav-mobile-menu"/);
+  assert.equal((html.match(/class="nav__mlink/g) || []).length, 6); // drawer mirrors the six links
+  const mobile = css.slice(css.indexOf('@media (max-width: 1151px)'));
+  assert.match(mobile, /\.nav__toggle \{[^}]*display:\s*inline-flex/);
+  assert.match(mobile, /\.nav__menu \{[^}]*display:\s*none/);
+  assert.match(mobile, /\.nav__brand \{[^}]*position:\s*absolute/); // logo badge centered, overlapping
   assert.match(css, /\.nav__link \{[\s\S]*?font-size: clamp\(/);   // sizes scale with the viewport
   assert.match(css, /\.nav__brand \{\s*width: clamp\(/);
-  // phones: the links always get a row of their own, so nothing can spill out of the capsule
-  const phone = css.slice(css.indexOf('@media (max-width: 640px)'));
-  assert.match(phone, /\.nav \{[^}]*width: 100%[^}]*flex-wrap: wrap/);
-  assert.match(phone, /\.nav__menu \{[^}]*flex: 1 0 100%/);
-  assert.match(css, /\.nav__tool \{\s*width: clamp\(/);
+  assert.match(source, /nav-toggle/);                                    // drawer wiring in the spy init
   assert.doesNotMatch(css, /--open/);
 });
 
@@ -108,7 +111,7 @@ test('backdrop blur stays confined to the header glass material', () => {
   for (const m of blocks) {
     const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '');
     for (const part of selector.split(',').map((p) => p.trim()).filter(Boolean)) {
-      assert.match(part, /^\.nav(__\w+)?(::before|::after)?$/, `blur only on header glass, found: ${part}`);
+      assert.match(part, /^\.nav(__[\w-]+)?( li)?(::before|::after)?$/, `blur only on header glass, found: ${part}`);
     }
   }
 });

@@ -348,14 +348,15 @@ ul, ol { list-style: none; }
 .loader.is-open .load-line i { opacity: 0; }
 
 /* ---------- ۲. هدر کپسولی نرم شناور (دقیقاً با حس نرم و روان قبلی + قرص لغزنده مایع) ---------- */
+/* ---------- Header: exact RASSA liquid-glass bar (fixed, centered, 68px) ---------- */
 .site-header {
   position: fixed;
-  top: clamp(14px, 2.2vh, 24px);
+  top: 32px;
   inset-inline: 0;
   z-index: 80;
   display: flex;
   justify-content: center;
-  padding-inline: 12px;
+  padding-inline: 0;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(0, -22px, 0);
@@ -372,18 +373,16 @@ html.is-ready .site-header {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: min(1180px, 94vw);
-  max-width: 100%;
-  height: 66px;
+  width: 97%;
+  height: 68px;
   padding: 0 16px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: transparent;
   border: 1px solid transparent;
-  box-shadow: 0 18px 48px -18px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px) saturate(150%);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
-  transition: background-color 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema), box-shadow 0.35s;
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3.5px) saturate(150%);
+  -webkit-backdrop-filter: blur(3.5px) saturate(150%);
+  transition: box-shadow 0.35s var(--ease-cinema);
 }
 .nav::before {
   content: "";
@@ -391,10 +390,10 @@ html.is-ready .site-header {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--nav-glass-tint);
-  backdrop-filter: blur(4px) saturate(150%);
-  -webkit-backdrop-filter: blur(4px) saturate(150%);
-  box-shadow: inset 1.6px -1.1px 20px rgba(255, 255, 255, 0.08), inset -1.6px 1.1px 24px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: #11151BCC;
+  backdrop-filter: blur(3.5px) saturate(150%);
+  -webkit-backdrop-filter: blur(3.5px) saturate(150%);
+  box-shadow: inset 1.6px -1.1px 20.5px rgba(255, 255, 255, 0.096), inset -1.6px 1.1px 26.7px rgba(0, 0, 0, 0.11);
 }
 .nav::after {
   content: "";
@@ -402,154 +401,231 @@ html.is-ready .site-header {
   inset: 0;
   z-index: 6;
   border-radius: inherit;
-  padding: 1px;
+  padding: 1.8px 0.78px 0.78px;
   pointer-events: none;
-  background: var(--nav-glass-ring);
+  background: linear-gradient(180deg, rgba(239, 242, 248, 0.102) 0%, rgba(239, 242, 248, 0.039) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
+@media (min-width: 768px) { .nav { width: 80%; } }
+@media (min-width: 1024px) { .nav { width: 88%; } }
+@media (min-width: 1152px) { .nav { width: 83%; } }
+@media (min-width: 1536px) { .nav { width: 88%; } }
+@media (min-width: 1920px) { .nav { width: 74%; } }
+@media (min-width: 2100px) { .nav { width: 59%; } }
+@media (min-width: 2600px) { .nav { width: 47%; } }
+/* SVG refraction layer (Chromium); the blur above stays as the fallback */
+@supports (backdrop-filter: url(#miim-nav-glass)) {
+  .nav { backdrop-filter: url(#miim-nav-glass); }
 }
-.nav:hover {
-  box-shadow: 0 22px 52px -18px rgba(0, 0, 0, 0.62);
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav::before { background: rgba(17, 21, 27, 0.94); }
 }
+@media (prefers-reduced-transparency: reduce) {
+  .nav, .nav::before, .nav__brand, .nav__tool, .nav__mobile-menu { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav::before { background: rgba(17, 21, 27, 0.94); }
+}
+.nav__toggle { display: none; }
 .nav__brand {
-  width: clamp(42px, 2.6vw + 30px, 54px);
-  height: clamp(42px, 2.6vw + 30px, 54px);
+  width: clamp(85px, 6vw + 40px, 100px);
+  height: clamp(85px, 6vw + 40px, 100px);
+  position: relative;
+  z-index: 30;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  padding: 7px;
+  padding: 12px;
   flex-shrink: 0;
-  background: radial-gradient(63% 160% at 65% -56%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--nav-pill-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px) saturate(150%);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
-  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+  background: rgba(17, 21, 27, 0.85);
+  border: 1px solid rgba(239, 242, 248, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
+@media (min-width: 768px) { .nav__brand { width: 100px; height: 100px; } }
 .nav__brand:hover {
-  box-shadow: 0 0 22px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  border-color: var(--stroke-hi);
+  border-color: rgba(239, 242, 248, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
 }
 .nav-glass-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
 .nav__logo-img {
   width: 100%; height: 100%;
   object-fit: contain;
+  border-radius: 7px;
 }
-
 .nav__menu {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  margin-inline-start: 32px;
+  min-width: 0;
+  gap: clamp(10px, 2vw, 32px);
+}
+.nav__menu li {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;              /* narrow screens wrap onto a second line instead of scrolling */
-  flex: 1;
-  min-width: 0;
-  gap: clamp(2px, 0.6vw, 8px);
+  height: 100%;
 }
-.nav__menu::-webkit-scrollbar { display: none; }
-
-/* قرص لغزنده مایع پشت لینک‌های منو */
+/* notch bead above the active link + dot below it (RASSA signature) */
+.nav__menu li::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.6);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  z-index: 20;
+  pointer-events: none;
+  background-color: rgba(17, 21, 27, 0.8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23EFF2F8' d='M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px;
+  backdrop-filter: blur(4px) saturate(150%);
+  -webkit-backdrop-filter: blur(4px) saturate(150%);
+  box-shadow: inset 0 0 0 1px rgba(239, 242, 248, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-spring);
+}
+.nav__menu li:has(> .nav__link.is-active)::before { opacity: 1; transform: translateX(-50%) scale(1); }
+.nav__menu li::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #EFF2F8;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.nav__menu li:hover::after, .nav__menu li:has(> .nav__link.is-active)::after { opacity: 1; }
+/* sliding pill stays in the DOM for the spy geometry but RASSA has no pill background */
 .nav__pill {
   position: absolute;
   top: 0; left: 0;
   width: 0; height: 0;
   right: auto;
   border-radius: 12px;
-  background: var(--nav-pill-bg);
-  border: 1px solid var(--nav-pill-border);
-  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px) saturate(150%);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  opacity: 0 !important;
+  visibility: hidden;
   transition: transform 0.32s var(--ease-out), width 0.32s var(--ease-out), height 0.32s var(--ease-out), opacity 0.2s ease;
   will-change: transform;
   pointer-events: none;
-  opacity: 0;
 }
 .nav__link {
   position: relative;
   z-index: 1;
   display: block;
-  padding: 10px clamp(10px, 1.3vw, 17px);
-  border-radius: 12px;
-  font-size: clamp(11.2px, 0.42vw + 9.6px, 13.5px);
+  padding: 8px 2px;
+  font-size: clamp(13px, 0.9vw + 9px, 15.5px);
   font-weight: 500;
-  color: var(--txt-2);
+  color: rgba(239, 242, 248, 0.6);
   white-space: nowrap;
   transition: color 0.3s var(--ease-out);
 }
-.nav__link::before {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-inline-end: 5px;
-  background: currentColor;
-  opacity: 0.55;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: opacity 0.3s var(--ease-out);
-}
-.nav__link:hover::before, .nav__link.is-active::before { opacity: 1; }
-.nav__link:hover { color: var(--txt-1); }
+.nav__link:hover { color: #45D5C6; }
 .nav__link.is-active {
-  color: var(--gold);
-  font-weight: 700;
+  background-image: linear-gradient(to top, rgba(239, 242, 248, 0.8) 60%, #EFF2F8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 -4px 2px rgba(0, 0, 0, 0.25));
 }
-[data-theme="dark"] .nav__link.is-active { color: var(--gold-hi); }
-
 .nav__extra {
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding-inline-start: 10px;
-  border-inline-start: 1px solid var(--nav-pill-border);
+  gap: 8px;
+  flex-shrink: 0;
 }
 .nav__tool {
-  width: clamp(29px, 2vw + 22px, 35px);
-  height: clamp(29px, 2vw + 22px, 35px);
+  height: 44px;
+  min-width: 44px;
+  width: auto;
+  padding: 0 12px;
   border-radius: 12px;
-  border: 1px solid var(--nav-pill-border);
-  background: var(--nav-pill-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px) saturate(150%);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
-  color: var(--txt-2);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(239, 242, 248, 0.05);
+  background: radial-gradient(63% 157% at 65% -56%, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.012));
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #EFF2F8;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 0.28s, background-color 0.28s, border-color 0.28s, transform 0.32s var(--ease-spring);
+  transition: color 0.28s, background-color 0.28s, border-color 0.28s, transform 0.28s var(--ease-spring);
 }
 .nav__tool:hover {
-  color: var(--gold);
-  background: radial-gradient(63% 160% at 65% -56%, rgba(250, 224, 162, 0.3), rgba(250, 224, 162, 0.08));
-  border-color: var(--stroke-hi);
-}
-/* RASSA-style refraction where the browser supports SVG backdrop filters */
-@supports (backdrop-filter: url(#miim-nav-glass)) {
-  .nav { backdrop-filter: url(#miim-nav-glass); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav::before { background: var(--nav-solid); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .nav, .nav::before, .nav__pill, .nav__brand, .nav__tool { backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .nav::before { background: var(--nav-solid); }
+  color: #FFFFFF;
+  background: radial-gradient(63% 157% at 65% -56%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05));
+  border-color: rgba(239, 242, 248, 0.12);
 }
 .theme-toggle [data-icon="sun"] { display: block; }
 .theme-toggle [data-icon="moon"] { display: none; }
 [data-theme="light"] .theme-toggle [data-icon="sun"] { display: none; }
 [data-theme="light"] .theme-toggle [data-icon="moon"] { display: block; }
-
-@media (max-width: 680px) {
-  .nav { height: auto; min-height: 58px; padding: 8px 10px; gap: 6px; }
-  .nav__link { padding: 7px 10px; font-size: 12px; }
-  .nav__brand { width: 42px; height: 42px; }
-  .nav__tool { width: 36px; height: 36px; }
+/* mobile drawer (below the desktop breakpoint) */
+.nav__mobile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  inset-inline: 0;
+  z-index: 40;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(17, 21, 27, 0.88);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(239, 242, 248, 0.08);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), visibility 0.3s;
 }
+.nav__mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; }
+.nav__mlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: 12px;
+  color: rgba(239, 242, 248, 0.72);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.25s, color 0.25s;
+}
+.nav__mlink:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+.nav__mlink.is-active {
+  color: #EFF2F8;
+  background: radial-gradient(63% 157% at 65% -56%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+}
+@media (max-width: 1151px) {
+  .nav__toggle { display: inline-flex; }
+  .nav__menu { display: none; }
+  .nav__brand { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+@media (min-width: 1152px) {
+  .nav__mobile-menu { display: none; }
+}
+
 
 /* ---------- تایپوگرافی و دکمه‌های مغناطیسی ---------- */
 main { position: relative; z-index: 2; }
@@ -1945,7 +2021,7 @@ html.is-ready .hero__reveal {
 .site-toast.is-in { opacity: 1; transform: translateY(0); }
 
 /* Explicit, discoverable command-room entry on desktop and mobile. */
-.nav__tool.nav__admin { width: auto; min-width: 90px; padding: 0 12px; border-radius: 12px; display: inline-flex; gap: 7px; font-size: 11px; color: var(--gold); background: var(--nav-pill-bg); border-color: var(--stroke-hi); white-space: nowrap; }
+.nav__tool.nav__admin { width: auto; min-width: 0; padding: 0 18px; font-size: 13px; color: #EFF2F8; border-color: rgba(239, 242, 248, 0.05); white-space: nowrap; }
 @media (max-width: 520px) { .nav__tool.nav__admin { min-width: 72px; padding-inline: 8px; gap: 4px; font-size: 10px; } }
 
 /* Public text/image selection deterrents, not DRM. Exclude the admin workspace. */
@@ -1990,34 +2066,13 @@ img, picture, .stage-card, .work-tile, .portrait-arch, .case-modal__media {
 
 /* ---------- هدر کپسولی: در هر عرضی کامل دیده می‌شود، بدون سرریز افقی ---------- */
 @media (max-width: 640px) {
-  /* دو ردیف قطعی: ردیف اول لوگو + ابزارها، ردیف دوم لینک‌ها با عرض کامل.
-     این‌طوری هیچ‌وقت محتوا از کپسول بیرون نمی‌زند، چون لینک‌ها در عرض خودشان می‌پیچند. */
-  .nav {
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 6px 8px;
-    border-radius: 18px;
-  }
-  .nav__menu {
-    order: 3;
-    flex: 1 0 100%;          /* ردیف اختصاصی لینک‌ها */
-    min-width: 0;
-    column-gap: 1px;
-    row-gap: 1px;
-  }
-  .nav__link { padding: 6px; font-size: 11px; line-height: 1.45; }
-  .nav__extra { border-inline-start: 0; padding-inline-start: 0; gap: 4px; }
-  .nav__tool.nav__admin { min-width: 0; padding-inline: 8px; gap: 4px; font-size: 10px; }
+  .nav { padding: 0 12px; }
+  .nav__extra { gap: 6px; }
 }
+
 @media (max-width: 380px) {
-  .nav { padding: 5px 6px; }
-  .nav__link { padding: 6px 5px; font-size: 10.6px; }
-  .nav__brand { width: 38px; height: 38px; padding: 5px; }
-  .nav__tool { width: 34px; height: 34px; }
-  .nav__tool.nav__admin { width: 34px; padding: 0; }
+  .nav { padding: 0 10px; }
+  .nav__tool.nav__admin { width: 44px; padding: 0; }
   .nav__tool.nav__admin span { display: none; }   /* آیکون می‌ماند، برچسب برای صفحه‌خوان‌ها هست */
 }
 

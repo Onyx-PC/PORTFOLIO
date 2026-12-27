@@ -553,6 +553,7 @@ const DEFAULT_SITE = {
     const pill = $(".nav__pill");
     const nav = $(".nav");
     const links = $$(".nav__link");
+    const mobileLinks = $$(".nav__mlink");
     if (!links.length) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -591,7 +592,7 @@ const DEFAULT_SITE = {
         if (on) l.setAttribute("aria-current", "true");
         else l.removeAttribute("aria-current");
       }
-      // On narrow screens the menu scrolls horizontally: keep the active pill reachable.
+      for (const l of mobileLinks) l.classList.toggle("is-active", l.dataset.nav === id);
       if (menu && menu.scrollWidth > menu.clientWidth + 4) {
         const link = links.find((l) => l.dataset.nav === id);
         if (link && typeof link.scrollIntoView === "function") link.scrollIntoView({ block: "nearest", inline: "center" });
@@ -628,7 +629,7 @@ const DEFAULT_SITE = {
         boxes[i] = { x: link.offsetLeft, y: link.offsetTop, w: link.offsetWidth, h: link.offsetHeight };
       });
       if (header) {
-        const h = header.getBoundingClientRect().height;
+        const h = header.getBoundingClientRect().bottom; // fixed bar: bottom edge is the true clearance
         document.documentElement.style.setProperty("--header-offset", Math.round(h + 18) + "px");
       }
       paintPill(previewed || activeLink());
@@ -717,6 +718,21 @@ const DEFAULT_SITE = {
       const ro = new ResizeObserver(queueMeasure);
       ro.observe(nav);
       ro.observe(document.body);
+    }
+
+    /* mobile drawer: hamburger toggles the glass panel under the bar */
+    const navToggle = $("#nav-toggle");
+    const mobileMenu = $("#nav-mobile-menu");
+    if (navToggle && mobileMenu) {
+      const setOpen = (open) => {
+        mobileMenu.classList.toggle("is-open", open);
+        navToggle.setAttribute("aria-expanded", String(open));
+      };
+      navToggle.addEventListener("click", () => setOpen(!mobileMenu.classList.contains("is-open")));
+      mobileMenu.addEventListener("click", (e) => { if (e.target.closest(".nav__mlink")) setOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      document.addEventListener("click", (e) => { if (!e.target.closest(".nav")) setOpen(false); });
+      window.addEventListener("resize", () => { if (window.innerWidth >= 1152) setOpen(false); }, { passive: true });
     }
 
     measure();
