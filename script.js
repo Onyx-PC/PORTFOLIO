@@ -1600,8 +1600,8 @@ const DEFAULT_SITE = {
       // عدد با شتاب کاهنده بالا می‌رود؛ خط‌های چپ و راست دقیقاً به نسبت همین عدد کشیده می‌شوند
       const p = 1 - Math.pow(1 - clamp01(t / COUNT_MS), 3);
       const num = Math.round(p * 100);
-      if (pctEl) pctEl.textContent = String(num);
-      const scale = `scaleX(${p * 0.56})`; // خط‌ها حداکثر ۵۶٪ نیمه‌صفحه رشد می‌کنند؛ مثل نمونه فقط دور عدد می‌مانند
+      if (pctEl) pctEl.textContent = fa(num);
+      const scale = `scaleX(${p})`; // خط‌ها به نسبت عدد رشد می‌کنند و در ۱۰۰ به دو لبه سایت می‌رسند
       if (lineLeft) lineLeft.style.transform = scale;
       if (lineRight) lineRight.style.transform = scale;
       if (p >= 1) loader.classList.add("is-full");
